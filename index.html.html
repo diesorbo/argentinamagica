@@ -1,0 +1,1418 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Argentina Descubierta — Turismo & Destinos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Barlow+Condensed:wght@300;400;600;700&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --celeste: #74ACDF;
+  --blanco: #FFFFFF;
+  --dorado: #C8A84B;
+  --tierra: #8B4513;
+  --verde: #2D6A4F;
+  --noche: #0D1B2A;
+  --carbon: #1A1A2E;
+  --crema: #F5F0E8;
+  --gris: #6B7280;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Barlow', sans-serif;
+  background: var(--carbon);
+  color: var(--blanco);
+  overflow-x: hidden;
+}
+
+/* ── HERO ── */
+.hero {
+  position: relative;
+  height: 100vh;
+  min-height: 700px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: linear-gradient(160deg, #0D1B2A 0%, #16304F 50%, #0D1B2A 100%);
+}
+
+.hero-bg {
+  position: absolute; inset: 0;
+  background-image:
+    url('https://images.unsplash.com/photo-1589909202802-8f4aadce1849?w=1800&q=80');
+  background-size: cover;
+  background-position: center 30%;
+  opacity: 0.35;
+  animation: heroZoom 20s ease-in-out infinite alternate;
+}
+
+@keyframes heroZoom {
+  from { transform: scale(1); }
+  to   { transform: scale(1.06); }
+}
+
+.hero-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to bottom,
+    rgba(13,27,42,0.3) 0%,
+    rgba(13,27,42,0.1) 40%,
+    rgba(13,27,42,0.85) 100%);
+}
+
+.hero-flag-stripe {
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 6px;
+  background: linear-gradient(90deg, var(--celeste) 33%, var(--blanco) 33% 66%, var(--celeste) 66%);
+}
+
+.hero-content {
+  position: relative; z-index: 2;
+  text-align: center;
+  padding: 0 2rem;
+  animation: fadeUp 1.2s ease forwards;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.hero-label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--celeste);
+  margin-bottom: 1.2rem;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3.5rem, 9vw, 8rem);
+  font-weight: 900;
+  line-height: 0.9;
+  color: var(--blanco);
+  text-shadow: 0 4px 40px rgba(0,0,0,0.5);
+}
+
+.hero h1 em {
+  font-style: italic;
+  color: var(--celeste);
+}
+
+.hero-subtitle {
+  margin-top: 1.5rem;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(1rem, 2.5vw, 1.4rem);
+  font-weight: 300;
+  letter-spacing: 0.1em;
+  color: rgba(255,255,255,0.75);
+  max-width: 600px;
+  margin-left: auto; margin-right: auto;
+}
+
+.hero-scroll {
+  position: absolute; bottom: 2.5rem;
+  left: 50%; transform: translateX(-50%);
+  z-index: 2;
+  display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+  font-size: 0.7rem; letter-spacing: 0.2em;
+  color: rgba(255,255,255,0.5);
+  text-transform: uppercase;
+  animation: bounce 2s ease-in-out infinite;
+}
+
+@keyframes bounce {
+  0%,100% { transform: translateX(-50%) translateY(0); }
+  50%      { transform: translateX(-50%) translateY(8px); }
+}
+
+.hero-scroll::after {
+  content: '';
+  width: 1px; height: 50px;
+  background: linear-gradient(to bottom, rgba(255,255,255,0.4), transparent);
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.2rem 3rem;
+  background: rgba(13,27,42,0);
+  transition: background 0.4s, backdrop-filter 0.4s;
+}
+
+nav.scrolled {
+  background: rgba(13,27,42,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(116,172,223,0.15);
+}
+
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--blanco);
+  text-decoration: none;
+  letter-spacing: 0.02em;
+}
+
+.nav-logo span { color: var(--celeste); }
+
+.nav-links {
+  display: flex; gap: 2rem;
+  list-style: none;
+}
+
+.nav-links a {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.7);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover { color: var(--celeste); }
+
+/* ── INTRO SECTION ── */
+.intro {
+  background: var(--crema);
+  color: var(--carbon);
+  padding: 7rem 2rem;
+  text-align: center;
+}
+
+.intro h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 900;
+  margin-bottom: 1.5rem;
+  color: var(--carbon);
+}
+
+.intro h2 span { color: var(--celeste); }
+
+.intro p {
+  max-width: 750px;
+  margin: 0 auto;
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: #444;
+}
+
+.stats-row {
+  display: flex; justify-content: center; flex-wrap: wrap; gap: 3rem;
+  margin-top: 4rem;
+}
+
+.stat {
+  text-align: center;
+}
+
+.stat-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 3rem;
+  font-weight: 900;
+  color: var(--celeste);
+  line-height: 1;
+}
+
+.stat-label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gris);
+  margin-top: 0.3rem;
+}
+
+/* ── SECTION HEADER ── */
+.section-header {
+  text-align: center;
+  padding: 6rem 2rem 3rem;
+}
+
+.section-tag {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--celeste);
+  margin-bottom: 1rem;
+}
+
+.section-header h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: 900;
+}
+
+.section-header p {
+  max-width: 600px;
+  margin: 1rem auto 0;
+  color: rgba(255,255,255,0.6);
+  line-height: 1.7;
+}
+
+/* ── DESTINATION CARDS ── */
+#destinos {
+  background: var(--carbon);
+  padding-bottom: 6rem;
+}
+
+.destinations-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  gap: 2px;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 0 2px;
+}
+
+.dest-card {
+  position: relative;
+  cursor: pointer;
+  overflow: hidden;
+  aspect-ratio: 4/5;
+  background: #111;
+  transition: transform 0.3s;
+}
+
+.dest-card:hover { z-index: 2; transform: scale(1.01); }
+
+.dest-card img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s ease, filter 0.4s;
+  filter: brightness(0.7);
+}
+
+.dest-card:hover img {
+  transform: scale(1.06);
+  filter: brightness(0.5);
+}
+
+.dest-card-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top,
+    rgba(13,27,42,0.97) 0%,
+    rgba(13,27,42,0.4) 50%,
+    transparent 100%);
+  display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 2.5rem;
+  transition: background 0.4s;
+}
+
+.dest-card:hover .dest-card-overlay {
+  background: linear-gradient(to top,
+    rgba(13,27,42,1) 0%,
+    rgba(13,27,42,0.8) 60%,
+    rgba(13,27,42,0.3) 100%);
+}
+
+.dest-province {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--celeste);
+  margin-bottom: 0.5rem;
+}
+
+.dest-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  font-weight: 900;
+  line-height: 1.1;
+  margin-bottom: 0.8rem;
+}
+
+.dest-tagline {
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.7);
+  line-height: 1.5;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease, opacity 0.4s;
+  opacity: 0;
+}
+
+.dest-card:hover .dest-tagline {
+  max-height: 100px;
+  opacity: 1;
+}
+
+.dest-temp-badge {
+  position: absolute; top: 1.5rem; right: 1.5rem;
+  background: rgba(13,27,42,0.8);
+  border: 1px solid rgba(116,172,223,0.4);
+  backdrop-filter: blur(8px);
+  border-radius: 100px;
+  padding: 0.4rem 0.9rem;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--celeste);
+}
+
+.dest-btn {
+  margin-top: 1.2rem;
+  display: inline-block;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--celeste);
+  border-bottom: 1px solid var(--celeste);
+  padding-bottom: 2px;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.4s 0.1s, transform 0.4s 0.1s;
+  cursor: pointer;
+}
+
+.dest-card:hover .dest-btn {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── MODAL ── */
+.modal-backdrop {
+  display: none;
+  position: fixed; inset: 0; z-index: 500;
+  background: rgba(0,0,0,0.85);
+  backdrop-filter: blur(6px);
+  overflow-y: auto;
+  padding: 2rem 1rem;
+}
+
+.modal-backdrop.open { display: flex; align-items: flex-start; justify-content: center; }
+
+.modal {
+  background: var(--noche);
+  border: 1px solid rgba(116,172,223,0.2);
+  border-radius: 4px;
+  width: 100%;
+  max-width: 900px;
+  animation: modalIn 0.35s ease forwards;
+  position: relative;
+  overflow: hidden;
+}
+
+@keyframes modalIn {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.modal-hero {
+  position: relative;
+  height: 380px;
+  overflow: hidden;
+}
+
+.modal-hero img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  filter: brightness(0.6);
+}
+
+.modal-hero-content {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column;
+  justify-content: flex-end;
+  padding: 2.5rem;
+  background: linear-gradient(to top, rgba(13,27,42,0.95) 0%, transparent 60%);
+}
+
+.modal-hero-content .dest-province { font-size: 0.75rem; }
+.modal-hero-content h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.8rem;
+  font-weight: 900;
+}
+
+.modal-close {
+  position: absolute; top: 1.5rem; right: 1.5rem;
+  background: rgba(13,27,42,0.7);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 50%;
+  width: 44px; height: 44px;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  font-size: 1.3rem;
+  color: var(--blanco);
+  transition: background 0.2s;
+  z-index: 10;
+}
+.modal-close:hover { background: rgba(116,172,223,0.3); }
+
+.modal-body {
+  padding: 2.5rem;
+}
+
+.modal-tabs {
+  display: flex; gap: 0; margin-bottom: 2.5rem;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.modal-tab {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 0.8rem 1.5rem;
+  cursor: pointer;
+  color: rgba(255,255,255,0.4);
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+  margin-bottom: -1px;
+}
+
+.modal-tab.active {
+  color: var(--celeste);
+  border-bottom-color: var(--celeste);
+}
+
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+
+.tab-content h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: var(--celeste);
+}
+
+.tab-content p {
+  font-size: 0.97rem;
+  line-height: 1.85;
+  color: rgba(255,255,255,0.78);
+  margin-bottom: 1.2rem;
+}
+
+/* Climate table */
+.climate-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1.5rem;
+  font-size: 0.88rem;
+}
+
+.climate-table th {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--celeste);
+  padding: 0.7rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid rgba(116,172,223,0.3);
+}
+
+.climate-table td {
+  padding: 0.7rem 1rem;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  color: rgba(255,255,255,0.75);
+}
+
+.climate-table tr:hover td { background: rgba(116,172,223,0.05); }
+
+/* Attractions list */
+.attr-list {
+  list-style: none;
+  margin-top: 1rem;
+}
+
+.attr-list li {
+  display: flex; gap: 1rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+  align-items: flex-start;
+}
+
+.attr-icon {
+  font-size: 1.5rem;
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+}
+
+.attr-info strong {
+  display: block;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--blanco);
+  margin-bottom: 0.2rem;
+}
+
+.attr-info span {
+  font-size: 0.88rem;
+  color: rgba(255,255,255,0.6);
+  line-height: 1.5;
+}
+
+/* Photo gallery */
+.photo-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.6rem;
+  margin-top: 1rem;
+}
+.photo-gallery a {
+  display: block;
+  overflow: hidden;
+  border-radius: 3px;
+  aspect-ratio: 4/3;
+  background: #111;
+}
+.photo-gallery img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s;
+  filter: brightness(0.88);
+}
+.photo-gallery a:hover img { transform: scale(1.06); filter: brightness(1); }
+.photo-gallery .wide { grid-column: span 2; aspect-ratio: 16/7; }
+.gallery-caption {
+  font-size: 0.78rem;
+  color: rgba(255,255,255,0.45);
+  text-align: center;
+  margin-top: 0.3rem;
+  line-height: 1.4;
+}
+.gallery-credit {
+  margin-top: 0.8rem;
+  font-size: 0.72rem;
+  color: rgba(255,255,255,0.3);
+  text-align: right;
+}
+
+/* Season pills */
+.seasons-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.season-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 4px;
+  padding: 1.2rem;
+}
+
+.season-name {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+
+.season-temp {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  font-weight: 900;
+  line-height: 1;
+  margin-bottom: 0.4rem;
+}
+
+.season-desc {
+  font-size: 0.82rem;
+  color: rgba(255,255,255,0.55);
+  line-height: 1.5;
+}
+
+/* ── TIPS SECTION ── */
+#consejos {
+  background: linear-gradient(135deg, #0f2035 0%, #1a3a5c 50%, #0f2035 100%);
+  padding: 6rem 2rem;
+}
+
+.tips-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 1.5rem;
+  max-width: 1100px;
+  margin: 3rem auto 0;
+}
+
+.tip-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(116,172,223,0.15);
+  border-radius: 4px;
+  padding: 2rem;
+  transition: border-color 0.3s, background 0.3s;
+}
+
+.tip-card:hover {
+  border-color: rgba(116,172,223,0.4);
+  background: rgba(116,172,223,0.06);
+}
+
+.tip-icon {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.tip-card h4 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--celeste);
+  margin-bottom: 0.6rem;
+}
+
+.tip-card p {
+  font-size: 0.88rem;
+  color: rgba(255,255,255,0.6);
+  line-height: 1.65;
+}
+
+/* ── FOOTER ── */
+footer {
+  background: #080e16;
+  padding: 3rem 2rem;
+  text-align: center;
+  border-top: 1px solid rgba(116,172,223,0.1);
+}
+
+footer p {
+  font-size: 0.82rem;
+  color: rgba(255,255,255,0.3);
+  line-height: 1.7;
+}
+
+footer strong { color: var(--celeste); }
+
+/* ── Misc ── */
+.divider {
+  width: 60px; height: 2px;
+  background: var(--celeste);
+  margin: 1.5rem auto;
+}
+
+@media (max-width: 768px) {
+  nav { padding: 1rem 1.5rem; }
+  .nav-links { display: none; }
+  .destinations-grid { grid-template-columns: 1fr; }
+  .seasons-grid { grid-template-columns: 1fr; }
+  .modal-hero { height: 250px; }
+  .modal-hero-content h2 { font-size: 2rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">Argentina <span>Descubierta</span></a>
+  <ul class="nav-links">
+    <li><a href="#destinos">Destinos</a></li>
+    <li><a href="#consejos">Consejos</a></li>
+    <li><a href="#footer">Contacto</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-flag-stripe"></div>
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-label">✦ Guía Oficial de Turismo</div>
+    <h1>Conocé<br><em>Argentina</em></h1>
+    <p class="hero-subtitle">Ocho destinos. Ocho mundos distintos. Un país que lo tiene todo.</p>
+  </div>
+  <div class="hero-scroll">Explorar</div>
+</section>
+
+<!-- INTRO -->
+<section class="intro">
+  <h2>La tierra de los <span>contrastes infinitos</span></h2>
+  <div class="divider"></div>
+  <p>Argentina es el octavo país más grande del mundo, con una geografía que abarca desde la selva subtropical hasta los glaciares patagónicos, pasando por desiertos, pampas, valles vitivinícolas y cataratas monumentales. Una sola nación, infinitas experiencias.</p>
+  <div class="stats-row">
+    <div class="stat"><div class="stat-num">2,8M</div><div class="stat-label">km² de superficie</div></div>
+    <div class="stat"><div class="stat-num">23</div><div class="stat-label">Provincias turísticas</div></div>
+    <div class="stat"><div class="stat-num">5</div><div class="stat-label">Sitios Patrimonio UNESCO</div></div>
+    <div class="stat"><div class="stat-num">+7M</div><div class="stat-label">Turistas anuales</div></div>
+  </div>
+</section>
+
+<!-- DESTINOS -->
+<section id="destinos">
+  <div class="section-header">
+    <div class="section-tag">✦ Destinos destacados</div>
+    <h2>Los lugares que debes conocer</h2>
+    <p>Hacé clic en cada destino para descubrir su historia, clima, temperaturas por estación y los mejores lugares para visitar.</p>
+  </div>
+
+  <div class="destinations-grid" id="destinosGrid"></div>
+</section>
+
+<!-- CONSEJOS -->
+<section id="consejos">
+  <div class="section-header">
+    <div class="section-tag">✦ Antes de viajar</div>
+    <h2>Consejos esenciales</h2>
+    <p>Todo lo que necesitás saber para planificar tu viaje a Argentina.</p>
+  </div>
+  <div class="tips-grid">
+    <div class="tip-card">
+      <div class="tip-icon">💱</div>
+      <h4>Moneda y pagos</h4>
+      <p>La moneda es el Peso Argentino (ARS). Se acepta tarjeta de crédito en la mayoría de los comercios. Llevá efectivo para zonas rurales y mercados locales.</p>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">🛂</div>
+      <h4>Documentación</h4>
+      <p>Ciudadanos del Mercosur ingresan con DNI. El resto de los países necesita pasaporte vigente. No se requiere visa para la mayoría de los países occidentales.</p>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">✈️</div>
+      <h4>Cómo llegar</h4>
+      <p>El principal aeropuerto internacional es Ezeiza (Buenos Aires). Hay vuelos directos desde Europa, América del Norte y del Sur. Los aeropuertos de Mendoza y Bariloche también reciben vuelos internacionales.</p>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">🌡️</div>
+      <h4>Mejor época para visitar</h4>
+      <p>Argentina se puede visitar todo el año. El norte subtropical es mejor en invierno (jun-ago). La Patagonia, en verano austral (dic-feb). Mendoza, durante la vendimia (feb-mar).</p>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">🍖</div>
+      <h4>Gastronomía</h4>
+      <p>El asado, la empanada, el locro y el mate son parte de la identidad nacional. Probá los vinos de Mendoza, los quesos de la Patagonia y el dulce de leche en cualquier postre.</p>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">📱</div>
+      <h4>Conectividad</h4>
+      <p>Hay buena cobertura de celular en ciudades y rutas principales. En zonas remotas (Patagonia profunda, Puna) la señal es limitada. Descargá mapas offline antes de salir.</p>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">🚌</div>
+      <h4>Transporte interno</h4>
+      <p>Argentina tiene una extensa red de buses interurbanos de alta calidad (cama suite). Los vuelos de cabotaje conectan las principales ciudades. Alquilar auto es ideal en la Patagonia.</p>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">🏥</div>
+      <h4>Salud y seguridad</h4>
+      <p>Sistema de salud público universal y gratuito. Se recomienda seguro de viaje. Consultá vacunas según la región: la selva misionera requiere vacuna contra fiebre amarilla.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="footer">
+  <p><strong>Argentina Descubierta</strong> — Guía turística independiente<br>
+  Imágenes: <strong>Unsplash</strong> (licencia libre de derechos) · Información actualizada 2025<br>
+  Este sitio es de carácter informativo y turístico sin fines de lucro.</p>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal" id="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-hero">
+      <img id="modalImg" src="" alt="">
+      <div class="modal-hero-content">
+        <div class="dest-province" id="modalProvince"></div>
+        <h2 id="modalTitle"></h2>
+      </div>
+    </div>
+    <div class="modal-body">
+      <div class="modal-tabs">
+        <div class="modal-tab active" onclick="switchTab('historia')">Historia</div>
+        <div class="modal-tab" onclick="switchTab('clima')">Clima</div>
+        <div class="modal-tab" onclick="switchTab('lugares')">Lugares</div>
+        <div class="modal-tab" onclick="switchTab('temporadas')">Temporadas</div>
+        <div class="modal-tab" id="tabFotos" onclick="switchTab('galeria')" style="display:none">📷 Fotos</div>
+      </div>
+      <div class="tab-content active" id="tab-historia"></div>
+      <div class="tab-content" id="tab-clima"></div>
+      <div class="tab-content" id="tab-lugares"></div>
+      <div class="tab-content" id="tab-temporadas"></div>
+      <div class="tab-content" id="tab-galeria"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const destinations = [
+  {
+    id: 'buenosaires',
+    name: 'Buenos Aires',
+    province: 'Capital Federal',
+    tagline: 'La París del Sur. Tango, arquitectura europea y una vida nocturna sin igual.',
+    tempBadge: '5°C – 35°C',
+    img: 'https://images.unsplash.com/photo-1583037189850-1921ae7c6c22?w=800&q=80',
+    modalImg: 'https://images.unsplash.com/photo-1583037189850-1921ae7c6c22?w=1400&q=80',
+    historia: `<h3>Historia de Buenos Aires</h3>
+      <p>Buenos Aires fue fundada por primera vez en 1536 por Pedro de Mendoza, pero los ataques de los pueblos originarios quehuasas obligaron a su abandono. Su refundación definitiva se produjo el 11 de junio de 1580 a cargo de Juan de Garay, quien la denominó "Ciudad de la Santísima Trinidad y Puerto de Santa María del Buen Ayre".</p>
+      <p>Durante el período colonial, fue capital del Virreinato del Río de la Plata desde 1776. El 25 de mayo de 1810 se produjo la Revolución de Mayo, germen de la independencia argentina proclamada en 1816. Desde entonces, Buenos Aires creció exponencialmente gracias a las oleadas migratorias europeas —especialmente italianas y españolas— que moldearon su carácter cosmopolita y arquitectura ecléctica.</p>
+      <p>En el siglo XX se convirtió en una metrópolis de clase mundial, conocida por su rica vida cultural, literaria (Borges, Cortázar) y musical (el tango, declarado Patrimonio Inmaterial de la Humanidad por la UNESCO en 2009).</p>`,
+    clima: `<h3>Clima de Buenos Aires</h3>
+      <p>Buenos Aires tiene un clima <strong>templado húmedo</strong> sin estación seca definida. Los veranos son cálidos y húmedos, con temperaturas que pueden superar los 35°C. Los inviernos son suaves comparados con ciudades europeas de latitud equivalente, rara vez descendiendo bajo los 5°C. Las lluvias están distribuidas durante todo el año.</p>
+      <table class="climate-table">
+        <tr><th>Estación</th><th>Meses</th><th>Temp. Media</th><th>Precipitaciones</th></tr>
+        <tr><td>🌸 Primavera</td><td>Sep–Nov</td><td>16°C – 24°C</td><td>Moderadas</td></tr>
+        <tr><td>☀️ Verano</td><td>Dic–Feb</td><td>23°C – 35°C</td><td>Frecuentes tormentas</td></tr>
+        <tr><td>🍂 Otoño</td><td>Mar–May</td><td>14°C – 22°C</td><td>Lluviosas</td></tr>
+        <tr><td>❄️ Invierno</td><td>Jun–Ago</td><td>5°C – 14°C</td><td>Escasas, sin nieve</td></tr>
+      </table>`,
+    lugares: `<h3>Lugares imperdibles</h3>
+      <ul class="attr-list">
+        <li><div class="attr-icon">🎭</div><div class="attr-info"><strong>Teatro Colón</strong><span>Considerado uno de los cinco mejores teatros de ópera del mundo por su acústica. Inaugurado en 1908, con capacidad para 2.478 espectadores.</span></div></li>
+        <li><div class="attr-icon">🌹</div><div class="attr-info"><strong>La Boca y Caminito</strong><span>Barrio de conventillos coloridos donde nació el tango. Cuna del club de fútbol Boca Juniors y de pintores como Quinquela Martín.</span></div></li>
+        <li><div class="attr-icon">🏛️</div><div class="attr-info"><strong>Casa Rosada y Plaza de Mayo</strong><span>Sede del Poder Ejecutivo. En su balcón, Eva Perón arengó a las multitudes. La plaza es el epicentro histórico y político de Argentina.</span></div></li>
+        <li><div class="attr-icon">📚</div><div class="attr-info"><strong>Recoleta y el MALBA</strong><span>El barrio más elegante, con el famoso cementerio donde descansa Eva Perón y el Museo de Arte Latinoamericano de Buenos Aires.</span></div></li>
+        <li><div class="attr-icon">🌿</div><div class="attr-info"><strong>Palermo y Puerto Madero</strong><span>Palermo ofrece parques, gastronomía de vanguardia y vida nocturna. Puerto Madero es el barrio más nuevo, con restaurantes de primera línea frente al río.</span></div></li>
+      </ul>`,
+    temporadas: `<h3>¿Cuándo ir a Buenos Aires?</h3>
+      <div class="seasons-grid">
+        <div class="season-card"><div class="season-name" style="color:#74ACDF">🌸 Primavera</div><div class="season-temp">16° – 24°C</div><div class="season-desc">Ideal. Los jacarandás florecen en Palermo y las temperaturas son perfectas para recorrer la ciudad a pie.</div></div>
+        <div class="season-card"><div class="season-name" style="color:#f59e0b">☀️ Verano</div><div class="season-temp">23° – 35°C</div><div class="season-desc">Caluroso y húmedo. Muchos porteños se van en enero. Ciudad menos congestionada pero con mucho calor.</div></div>
+        <div class="season-card"><div class="season-name" style="color:#f97316">🍂 Otoño</div><div class="season-temp">14° – 22°C</div><div class="season-desc">Excelente época. El aire se refresca y los colores otoñales en los parques son hermosos.</div></div>
+        <div class="season-card"><div class="season-name" style="color:#60a5fa">❄️ Invierno</div><div class="season-temp">5° – 14°C</div><div class="season-desc">Suave y cultural. Temporada de ópera en el Colón y mucho teatro. Rara vez cae nieve.</div></div>
+      </div>`,
+    galeria: `<h3>Galería de Buenos Aires</h3>
+      <div class="photo-gallery">
+        <a href="https://unsplash.com/photos/QhQ4WgX77G0" target="_blank" class="wide">
+          <img src="https://images.unsplash.com/photo-1589909202802-8f4aadce1849?w=900&q=80" alt="Avenida 9 de Julio y el Obelisco — Buenos Aires" loading="lazy">
+        </a>
+        <a href="https://unsplash.com/photos/fl3fdbbtj4Q" target="_blank">
+          <img src="https://images.unsplash.com/photo-1612294037637-ec328d0e075e?w=600&q=80" alt="Edificio colonial azul y marrón — Buenos Aires" loading="lazy">
+        </a>
+        <a href="https://unsplash.com/photos/svnYytR6fz0" target="_blank">
+          <img src="https://images.unsplash.com/photo-1679417302656-9b5170584526?w=600&q=80" alt="Caminito — La Boca, Buenos Aires" loading="lazy">
+        </a>
+        <a href="https://unsplash.com/photos/1583037189850-1921ae7c6c22" target="_blank">
+          <img src="https://images.unsplash.com/photo-1583037189850-1921ae7c6c22?w=600&q=80" alt="Skyline de Buenos Aires al atardecer" loading="lazy">
+        </a>
+        <a href="https://unsplash.com/photos/5VIiDyaJnQQ" target="_blank">
+          <img src="https://images.unsplash.com/photo-1569428034239-f9565e32e224?w=600&q=80" alt="Puerto Madero y el Puente de la Mujer" loading="lazy">
+        </a>
+        <a href="https://unsplash.com/photos/Xp6kiNQaOoI" target="_blank" class="wide">
+          <img src="https://images.unsplash.com/photo-1558370781-d6196949e317?w=900&q=80" alt="Casa Rosada y Plaza de Mayo — Buenos Aires" loading="lazy">
+        </a>
+      </div>
+      <p class="gallery-credit">📷 Fotos: Unsplash — Licencia libre de derechos · Hacé clic en cada imagen para ver el autor</p>`
+  },
+  {
+    id: 'iguazu',
+    name: 'Cataratas del Iguazú',
+    province: 'Misiones',
+    tagline: 'Las cataratas más anchas del mundo. Patrimonio Natural de la Humanidad.',
+    tempBadge: '18°C – 32°C',
+    img: 'https://images.unsplash.com/photo-1586348943529-beaae6c28db9?w=800&q=80',
+    modalImg: 'https://images.unsplash.com/photo-1586348943529-beaae6c28db9?w=1400&q=80',
+    historia: `<h3>Historia de las Cataratas del Iguazú</h3>
+      <p>Las cataratas fueron habitadas por el pueblo guaraní durante siglos antes de la llegada europea. Su leyenda narra que el dios <em>Mboi</em> creó las cataratas al cortar el río para impedir la fuga de una joven llamada Naipí. El primer europeo en documentarlas fue el conquistador español Álvar Núñez Cabeza de Vaca en 1541, quien quedó maravillado ante el espectáculo.</p>
+      <p>Las cataratas quedaron prácticamente olvidadas para el mundo occidental hasta 1892, cuando el gobernador de Misiones, Rudecindo Roca, lideró una expedición que las volvió a poner en el mapa. En 1934 se creó el Parque Nacional Iguazú del lado argentino. En 1986 fueron declaradas Patrimonio Natural de la Humanidad por la UNESCO. En 2011, fueron elegidas como una de las Siete Maravillas Naturales del Mundo.</p>`,
+    clima: `<h3>Clima en Iguazú</h3>
+      <p>El área tiene un clima <strong>subtropical húmedo</strong> con lluvias abundantes durante todo el año, lo que garantiza el caudal de las cataratas. Los veranos son muy calurosos y húmedos. El invierno es cálido, con temperaturas agradables. Es recomendable visitar con ropa impermeable ya que el spray de las cataratas empapa completamente.</p>
+      <table class="climate-table">
+        <tr><th>Estación</th><th>Meses</th><th>Temp. Media</th><th>Precipitaciones</th></tr>
+        <tr><td>🌸 Primavera</td><td>Sep–Nov</td><td>22°C – 30°C</td><td>Muy frecuentes</td></tr>
+        <tr><td>☀️ Verano</td><td>Dic–Feb</td><td>26°C – 38°C</td><td>Tormentas intensas</td></tr>
+        <tr><td>🍂 Otoño</td><td>Mar–May</td><td>20°C – 28°C</td><td>Moderadas</td></tr>
+        <tr><td>❄️ Invierno</td><td>Jun–Ago</td><td>14°C – 24°C</td><td>Escasas, ideal para visitar</td></tr>
+      </table>`,
+    lugares: `<h3>Lugares imperdibles</h3>
+      <ul class="attr-list">
+        <li><div class="attr-icon">💧</div><div class="attr-info"><strong>Garganta del Diablo</strong><span>La mayor y más imponente de las cataratas. Una pasarela peatonal conduce hasta el borde mismo del precipicio de 82 metros de altura.</span></div></li>
+        <li><div class="attr-icon">🚤</div><div class="attr-info"><strong>Safari Náutico</strong><span>Paseo en lancha neumática hasta la base de las cataratas. Te empaparás de pies a cabeza en una experiencia única e inolvidable.</span></div></li>
+        <li><div class="attr-icon">🦜</div><div class="attr-info"><strong>Circuito Superior e Inferior</strong><span>Senderos del Parque Nacional con vistas desde diferentes ángulos. El inferior te acerca a las cataratas más pequeñas y coloridas.</span></div></li>
+        <li><div class="attr-icon">🌙</div><div class="attr-info"><strong>Paseos nocturnos de luna llena</strong><span>En noches de luna llena se organizan visitas nocturnas donde se puede apreciar el arcoíris lunar, un fenómeno único en el mundo.</span></div></li>
+        <li><div class="attr-icon">🐆</div><div class="attr-info"><strong>Sendero Macuco</strong><span>Caminata de 7 km por la selva virgen, con avistamiento de fauna local (tapires, coatíes, monos caí) y una cascada interior.</span></div></li>
+      </ul>`,
+    temporadas: `<h3>¿Cuándo ir a Iguazú?</h3>
+      <div class="seasons-grid">
+        <div class="season-card"><div class="season-name" style="color:#74ACDF">🌸 Primavera</div><div class="season-temp">22° – 30°C</div><div class="season-desc">Cataratas con gran caudal. Calor moderado. Las lluvias pueden interrumpir excursiones.</div></div>
+        <div class="season-card"><div class="season-name" style="color:#f59e0b">☀️ Verano</div><div class="season-temp">26° – 38°C</div><div class="season-desc">Caudal máximo, vegetación exuberante. Muy húmedo y caluroso. Madrugar evita el peor calor.</div></div>
+        <div class="season-card"><div class="season-name" style="color:#f97316">🍂 Otoño</div><div class="season-temp">20° – 28°C</div><div class="season-desc">Excelente opción. Menos turistas, temperatura agradable y buena visibilidad.</div></div>
+        <div class="season-card"><div class="season-name" style="color:#60a5fa">❄️ Invierno</div><div class="season-temp">14° – 24°C</div><div class="season-desc">La mejor época. Baja humedad, menos lluvias, temperatura ideal para caminar y visitar pasarelas.</div></div>
+      </div>`,
+    galeria: `<h3>Galería de las Cataratas del Iguazú</h3>
+      <div class="photo-gallery">
+        <a href="https://unsplash.com/photos/5rbQW61lOSU" target="_blank" class="wide">
+          <img src="https://images.unsplash.com/photo-1538703012804-b74999aa11b9?w=900&q=80" alt="Cascadas cristalinas del Iguazú" loading="lazy">
+        </a>
+        <a href="https://unsplash.com/photos/b6S8529GWGo" target="_blank">
+          <img src="https://images.unsplash.com/photo-1720076753770-d3f26fd25142?w=600&q=80" alt="Arco iris en las cataratas del Iguazú" loading="lazy">
+        </a>
+        <a href="https://unsplash.com/photos/WtRxmuOxc4k" target="_blank">
+          <img src="https://images.unsplash.com/photo-1590246185449-e9e2ddd683bb?w=600&q=80" alt="Pasarela sobre las cataratas del Iguazú" loading="lazy">
+        </a>
+        <a href="https://unsplash.com/photos/beaae6c28db9" target="_blank">
+          <img src="https://images.unsplash.com/photo-1586348943529-beaae6c28db9?w=600&q=80" alt="Vista panorámica de las Cataratas del Iguazú" loading="lazy">
+        </a>
+        <a href="https://unsplash.com/photos/3d3oNenNDrk" target="_blank">
+          <img src="https://images.unsplash.com/photo-1554366347-0fd2cbfbf91f?w=600&q=80" alt="Selva subtropical y cataratas — Misiones" loading="lazy">
+        </a>
+        <a href="https://unsplash.com/photos/Gg9gUv6Pfvc" target="_blank" class="wide">
+          <img src="https://images.unsplash.com/photo-1614621721330-aa4d7474f0f8?w=900&q=80" alt="Garganta del Diablo — Cataratas del Iguazú" loading="lazy">
+        </a>
+      </div>
+      <p class="gallery-credit">📷 Fotos: Unsplash — Licencia libre de derechos · Hacé clic en cada imagen para ver el autor</p>`
+  },
+  {
+    id: 'bariloche',
+    name: 'San Carlos de Bariloche',
+    province: 'Río Negro — Patagonia',
+    tagline: 'Esquí, montañas nevadas, chocolate artesanal y el lago Nahuel Huapi.',
+    tempBadge: '-5°C – 25°C',
+    img: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80',
+    modalImg: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1400&q=80',
+    historia: `<h3>Historia de Bariloche</h3>
+      <p>La región fue habitada durante siglos por el pueblo mapuche. El nombre "Bariloche" proviene del mapudungun <em>Vuriloche</em>, que significa "gente detrás de la montaña". Los primeros europeos en llegar fueron los jesuitas en el siglo XVII, pero el asentamiento permanente llegó con colonos alemanes, suizos y austríacos a fines del siglo XIX.</p>
+      <p>El naturalista Francisco Moreno (Perito Moreno) exploró la región entre 1876 y 1879, y fue un impulsor fundamental de la creación del Parque Nacional Nahuel Huapi en 1934, el primero de Argentina. La arquitectura de piedra y madera de inspiración alpina que caracteriza el centro cívico de Bariloche fue diseñada en la década de 1930 por el arquitecto Ernesto de Estrada.</p>
+      <p>Desde la segunda mitad del siglo XX, Bariloche se consolidó como el principal destino de esquí de América del Sur y un ícono del turismo de aventura y naturaleza en Argentina.</p>`,
+    clima: `<h3>Clima en Bariloche</h3>
+      <p>Bariloche tiene un clima <strong>templado frío con influencia oceánica</strong> por estar al pie de los Andes. Los inviernos son fríos con nevadas frecuentes —ideales para esquiar— y los veranos son suaves y secos. Las precipitaciones son más abundantes en el lado chileno de la cordillera; Bariloche recibe sus lluvias principalmente en otoño e invierno.</p>
+      <table class="climate-table">
+        <tr><th>Estación</th><th>Meses</th><th>Temp. Media</th><th>Condición</th></tr>
+        <tr><td>🌸 Primavera</td><td>Sep–Nov</td><td>5°C – 18°C</td><td>Flores silvestres, puede nevar</td></tr>
+        <tr><td>☀️ Verano</td><td>Dic–Feb</td><td>12°C – 25°C</td><td>Soleado y fresco, ideal para trekking</td></tr>
+        <tr><td>🍂 Otoño</td><td>Mar–May</td><td>4°C – 15°C</td><td>Colores rojos espectaculares</td></tr>
+        <tr><td>❄️ Invierno</td><td>Jun–Ago</td><td>-5°C – 7°C</td><td>Nieve abundante, temporada de ski</td></tr>
+      </table>`,
+    lugares: `<h3>Lugares imperdibles</h3>
+      <ul class="attr-list">
+        <li><div class="attr-icon">⛷️</div><div class="attr-info"><strong>Cerro Catedral</strong><span>El mayor complejo de esquí de América del Sur, con más de 100 km de pistas y una altitud de 2.388 m. Temporada de junio a octubre.</span></div></li>
+        <li><div class="attr-icon">🚤</div><div class="attr-info"><strong>Cruce Andino a Chile</strong><span>Travesía lacustre y terrestre de dos días a través de parques nacionales y lagos de color esmeralda hasta Puerto Montt, Chile.</span></div></li>
+        <li><div class="attr-icon">🏔️</div><div class="attr-info"><strong>Isla Victoria y Bosque de Arrayanes</strong><span>La única selva de arrayanes del mundo, con árboles de corteza color canela que parecen salidos de un cuento de hadas.</span></div></li>
+        <li><div class="attr-icon">🍫</div><div class="attr-info"><strong>Circuito de chocolates artesanales</strong><span>Bariloche es la capital argentina del chocolate. La Calle Mitre concentra decenas de fábricas artesanales con degustaciones gratuitas.</span></div></li>
+        <li><div class="attr-icon">🦅</div><div class="attr-info"><strong>Cerro Campanario</strong><span>Una telesilla te lleva a una de las vistas panorámicas más bellas del mundo según la National Geographic: el lago Nahuel Huapi y los Andes.</span></div></li>
+      </ul>`,
+    temporadas: `<h3>¿Cuándo ir a Bariloche?</h3>
+      <div class="seasons-grid">
+        <div class="season-card"><div class="season-name" style="color:#74ACDF">🌸 Primavera</div><div class="season-temp">5° – 18°C</div><div class="season-desc">Flores de lupino y colores pastel. Senderos comienzan a abrirse. Precios bajos.</div></div>
+        <div class="season-card"><div class="season-name" style="color:#f59e0b">☀️ Verano</div><div class="season-temp">12° – 25°C</div><div class="season-desc">Ideal para trekking, kayak y playa en el lago. Alta temporada turística.</div></div>
+        <div class="season-card"><div class="season-name" style="color:#f97316">🍂 Otoño</div><div class="season-temp">4° – 15°C</div><div class="season-desc">Los colores rojos, naranjas y amarillos de los bosques de lenga son espectaculares.</div></div>
+        <div class="season-card"><div class="season-name" style="color:#60a5fa">❄️ Invierno</div><div class="season-temp">-5° – 7°C</div><div class="season-desc">Temporada de ski en el Catedral. Ambiente animado, cabañas con chimenea y fondue.</div></div>
+      </div>`,
+    galeria: `<h3>Galería de Bariloche</h3>
+      <div class="photo-gallery">
+        <a href="https://unsplash.com/photos/zsgJdHDP4IE" target="_blank" class="wide">
+          <img src="https://images.unsplash.com/photo-1598162480222-b2c3d92548d5?w=900&q=80" alt="Árboles verdes junto al lago Nahuel Huapi — Bariloche" loading="lazy">
+        </a>
+        <a href="https://unsplash.com/photos/-e5a-YQshKI" target="_blank">
+          <img src="https://images.unsplash.com/photo-1598162461164-5cb059c382c6?w=600&q=80" alt="Lago y montañas bajo cielo azul — Bariloche" loading="lazy">
+        </a>
+        <a href="https://unsplash.com/photos/cdTLwSwktR0" target="_blank">
+          <img src="https://images.unsplash.com/photo-1575819474446-a1acbd0652cf?w=600&q=80" alt="Casas entre árboles y montañas — Bariloche" loading="lazy">
+        </a>
+        <a href="https://unsplash.com/photos/fcd25c85cd64" target="_blank">
+          <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80" alt="Lago Nahuel Huapi y los Andes — Bariloche" loading="lazy">
+        </a>
+        <a href="https://unsplash.com/photos/3QXcOHqS0m4" target="_blank">
+          <img src="https://images.unsplash.com/photo-1601814933824-fd0b574dd592?w=600&q=80" alt="Bosque patagónico en otoño — Bariloche" loading="lazy">
+        </a>
+        <a href="https://unsplash.com/photos/L9rDClMJFVs" target="_blank" class="wide">
+          <img src="https://images.unsplash.com/photo-1605296867304-46d5465a13f1?w=900&q=80" alt="Cerro Catedral nevado — Bariloche" loading="lazy">
+        </a>
+      </div>
+      <p class="gallery-credit">📷 Fotos: Unsplash — Licencia libre de derechos · Hacé clic en cada imagen para ver el autor</p>`
+  },
+  {
+    id: 'mendoza',
+    name: 'Mendoza',
+    province: 'Mendoza — Cuyo',
+    tagline: 'Capital del Malbec. Viñedos al pie de los Andes y el Aconcagua.',
+    tempBadge: '2°C – 36°C',
+    img: 'https://images.unsplash.com/photo-1516535794938-6063878f08cc?w=800&q=80',
+    modalImg: 'https://images.unsplash.com/photo-1516535794938-6063878f08cc?w=1400&q=80',
+    historia: `<h3>Historia de Mendoza</h3>
+      <p>Mendoza fue fundada el 2 de marzo de 1561 por Pedro del Castillo, proveniente de Chile, sobre tierras del pueblo huarpe. Su nombre honra a García Hurtado de Mendoza, gobernador de Chile. La ciudad fue completamente destruida por un terremoto en 1861, que mató a más de 6.000 personas; la ciudad actual fue reconstruida con amplias avenidas y plazas diseñadas para resistir futuros sismos.</p>
+      <p>El hito histórico más glorioso de Mendoza fue en 1817, cuando el General José de San Martín organizó desde aquí el Ejército de los Andes, cruzó la cordillera con más de 5.000 soldados y liberó Chile y Perú del dominio español, en uno de los episodios más audaces de la historia militar americana.</p>
+      <p>La vitivinicultura llegó con los inmigrantes italianos y españoles a fines del siglo XIX. Hoy Mendoza produce el 70% del vino argentino y es reconocida mundialmente por su Malbec, la cepa emblema nacional.</p>`,
+    clima: `<h3>Clima en Mendoza</h3>
+      <p>Mendoza tiene un clima <strong>árido templado continental</strong>, con muy poca lluvia (200 mm anuales) y alta radiación solar. Los veranos son secos y muy calurosos; los inviernos fríos pero soleados, con heladas frecuentes en el piedemonte. El desierto árido mendocino es transformado por el sistema de riego artificial que convirtió el desierto en una oasis vitivinícola.</p>
+      <table class="climate-table">
+        <tr><th>Estación</th><th>Meses</th><th>Temp. Media</th><th>Condición</th></tr>
+        <tr><td>🌸 Primavera</td><td>Sep–Nov</td><td>14°C – 28°C</td><td>Vendimia tardía, vid en flor</td></tr>
+        <tr><td>☀️ Verano</td><td>Dic–Feb</td><td>22°C – 36°C</td><td>Muy caluroso, ideal Aconcagua</td></tr>
+        <tr><td>🍂 Otoño</td><td>Mar–May</td><td>10°C – 24°C</td><td>Cosecha de uva, mejor época</td></tr>
+        <tr><td>❄️ Invierno</td><td>Jun–Ago</td><td>2°C – 15°C</td><td>Heladas, nieve en alta montaña</td></tr>
+      </table>`,
+    lugares: `<h3>Lugares imperdibles</h3>
+      <ul class="attr-list">
+        <li><div class="attr-icon">🍷</div><div class="attr-info"><strong>Ruta del Vino de Luján de Cuyo</strong><span>El Valle de Luján concentra las bodegas más premiadas del mundo. Visitas con cata de Malbec, Cabernet y Torrontés con vistas a los Andes nevados.</span></div></li>
+        <li><div class="attr-icon">🏔️</div><div class="attr-info"><strong>Aconcagua (6.961 m)</strong><span>El pico más alto de América. El Parque Provincial ofrece trekking hasta el campamento base. Los escaladores necesitan permiso especial.</span></div></li>
+        <li><div class="attr-icon">♨️</div><div class="attr-info"><strong>Cañón del Atuel y Valle Grande</strong><span>Un cañón de formaciones rojizas con un lago artificial. Ideal para kayak, rafting y senderismo por paisajes lunares.</span></div></li>
+        <li><div class="attr-icon">🛁</div><div class="attr-info"><strong>Termas de Cacheuta</strong><span>Complejos termales a 42 km de la ciudad capital, en un cañón del río Mendoza, con aguas medicinales volcánicas y piscinas al aire libre.</span></div></li>
+        <li><div class="attr-icon">🎭</div><div class="attr-info"><strong>Vendimia (Fiesta de la Cosecha)</strong><span>Cada marzo, la mayor fiesta popular de Argentina con la coronación de la Reina Nacional de la Vendimia y el espectáculo en el anfiteatro Frank Romero Day.</span></div></li>
+      </ul>`,
+    temporadas: `<h3>¿Cuándo ir a Mendoza?</h3>
+      <div class="seasons-grid">
+        <div class="season-card"><div class="season-name" style="color:#74ACDF">🌸 Primavera</div><div class="season-temp">14° – 28°C</div><div class="season-desc">Los viñedos florecen y las temperaturas son perfectas para recorrer bodegas en bici.</div></div>
+        <div class="season-card"><div class="season-name" style="color:#f59e0b">☀️ Verano</div><div class="season-temp">22° – 36°C</div><div class="season-desc">Caluroso. Ideal para el Aconcagua (temporada alta de ascenso: dic-feb). Rutas de montaña abiertas.</div></div>
+        <div class="season-card"><div class="season-name" style="color:#f97316">🍂 Otoño</div><div class="season-temp">10° – 24°C</div><div class="season-desc">La mejor época. La vendimia (feb-mar) y los viñedos rojos son impresionantes. Clima perfecto.</div></div>
+        <div class="season-card"><div class="season-name" style="color:#60a5fa">❄️ Invierno</div><div class="season-temp">2° – 15°C</div><div class="season-desc">Frío pero soleado. Las bodegas siguen abiertas. Ski en Las Leñas, a 450 km al sur.</div></div>
+      </div>`,
+    galeria: `<h3>Galería de Mendoza</h3>
+      <div class="photo-gallery">
+        <a href="https://unsplash.com/photos/eNWcXCbE5fI" target="_blank" class="wide">
+          <img src="https://images.unsplash.com/photo-1546863340-7e4e97e46f42?w=900&q=80" alt="Flores púrpuras con los Andes al fondo" loading="lazy">
+        </a>
+        <a href="https://unsplash.com/photos/zxEZt6xNIe0" target="_blank">
+          <img src="https://images.unsplash.com/photo-1520356996640-d3b614727887?w=600&q=80" alt="Casa entre árboles altos — Mendoza" loading="lazy">
+        </a>
+        <a href="https://unsplash.com/photos/cEZm5aFfr4g" target="_blank">
+          <img src="https://images.unsplash.com/photo-1617743516756-a0f114658621?w=600&q=80" alt="Ruta con montañas al fondo — Mendoza" loading="lazy">
+        </a>
+        <a href="https://unsplash.com/photos/kMsVjJO7M0A" target="_blank">
+          <img src="https://images.unsplash.com/photo-1516535794938-6063878f08cc?w=600&q=80" alt="Viñedos con los Andes nevados" loading="lazy">
+        </a>
+        <a href="https://unsplash.com/photos/wkh_WNnFQHk" target="_blank">
+          <img src="https://images.unsplash.com/photo-1554057227-35c8a5e7b7f9?w=600&q=80" alt="Bodegas y viñedos de Mendoza" loading="lazy">
+        </a>
+        <a href="https://unsplash.com/photos/HWRMXApXEOw" target="_blank" class="wide">
+          <img src="https://images.unsplash.com/photo-1601024032063-9e3873c3b1c5?w=900&q=80" alt="Picos nevados de los Andes" loading="lazy">
+        </a>
+      </div>
+      <p class="gallery-credit">📷 Fotos: Unsplash — Licencia libre de derechos · Hacé clic en cada imagen para ver el autor</p>`
+  },
+  {
+    id: 'ushuaia',
+    name: 'Ushuaia',
+    province: 'Tierra del Fuego',
+    tagline: 'La ciudad más austral del mundo. Fin del mundo, principio de todo.',
+    tempBadge: '-3°C – 14°C',
+    img: 'https://images.unsplash.com/photo-1508193638397-1c4234db14d8?w=800&q=80',
+    modalImg: 'https://images.unsplash.com/photo-1508193638397-1c4234db14d8?w=1400&q=80',
+    historia: `<h3>Historia de Ushuaia</h3>
+      <p>Ushuaia fue habitada por los selknam (onas), yaganes y kawésqar durante al menos 10.000 años. El primer europeo en registrar el estrecho fue Hernando de Magallanes en 1520. El nombre "Ushuaia" proviene del yagán y significa "bahía que penetra hacia el poniente".</p>
+      <p>En el siglo XIX, misioneros anglicanos —entre ellos Thomas Bridges— fundaron una misión y comenzaron a documentar la cultura yagán, prácticamente extinguida hoy. En 1884, Argentina estableció oficialmente la primera subprefectura en la zona, reclamando soberanía sobre el territorio disputado con Chile.</p>
+      <p>La historia más oscura llega con la Cárcel de Reincidentes (1902-1947), donde el Estado argentino recluía a presos considerados irrecuperables en el confín del mundo. Hoy ese edificio es el Museo del Fin del Mundo. En las últimas décadas, Ushuaia se convirtió en el principal puerto de zarpe hacia la Antártida.</p>`,
+    clima: `<h3>Clima en Ushuaia</h3>
+      <p>Ushuaia tiene un clima <strong>subpolar oceánico</strong>, frío y ventoso durante todo el año. El tiempo cambia abruptamente: es posible tener sol, viento, lluvia y nieve el mismo día. En verano, los días duran hasta 18 horas y las temperaturas son suaves. En invierno, la oscuridad es dominante y las nevadas cubren toda la ciudad.</p>
+      <table class="climate-table">
+        <tr><th>Estación</th><th>Meses</th><th>Temp. Media</th><th>Condición</th></tr>
+        <tr><td>🌸 Primavera</td><td>Sep–Nov</td><td>0°C – 10°C</td><td>Ventosa, flora comienza</td></tr>
+        <tr><td>☀️ Verano</td><td>Dic–Feb</td><td>5°C – 14°C</td><td>Días larguísimos, mejor época</td></tr>
+        <tr><td>🍂 Otoño</td><td>Mar–May</td><td>-1°C – 8°C</td><td>Colores de lenga, menos turistas</td></tr>
+        <tr><td>❄️ Invierno</td><td>Jun–Ago</td><td>-3°C – 3°C</td><td>Nieve, ski en Cerro Castor</td></tr>
+      </table>`,
+    lugares: `<h3>Lugares imperdibles</h3>
+      <ul class="attr-list">
+        <li><div class="attr-icon">🚂</div><div class="attr-info"><strong>Tren del Fin del Mundo</strong><span>El tren de vapor más austral del mundo recorre el Parque Nacional Tierra del Fuego siguiendo la ruta que usaban los presos para cortar leña.</span></div></li>
+        <li><div class="attr-icon">🌊</div><div class="attr-info"><strong>Canal Beagle</strong><span>Navegación por el canal que recorrió el naturalista Charles Darwin en 1834. Se avistan pingüinos, lobos marinos, cormoranes y la isla de los Lobos.</span></div></li>
+        <li><div class="attr-icon">⛷️</div><div class="attr-info"><strong>Cerro Castor</strong><span>El centro de ski más austral del mundo, a sólo 27 km de la ciudad, con 30 pistas y nevadas garantizadas de junio a octubre.</span></div></li>
+        <li><div class="attr-icon">🦁</div><div class="attr-info"><strong>Parque Nacional Tierra del Fuego</strong><span>El único parque nacional argentino con costa marítima. Bosques de lengas, castores importados de Canadá y senderos hasta el límite con Chile.</span></div></li>
+        <li><div class="attr-icon">🐧</div><div class="attr-info"><strong>Isla Martillo — Pingüinos</strong><span>Excursión en kayak o zodiac hasta la única colonia de pingüinos de Magallanes accesible a pie en Argentina.</span></div></li>
+      </ul>`,
+    temporadas: `<h3>¿Cuándo ir a Ushuaia?</h3>
+      <div class="seasons-grid">
+        <div class="season-card"><div class="season-name" style="color:#74ACDF">🌸 Primavera</div><div class="season-temp">0° – 10°C</div><div class="season-desc">Los bosques de lenga reverdecen. Los dias se alargan notablemente. Pocos turistas.</div></div>
+        <div class="season-card"><div class="season-name" style="color:#f59e0b">☀️ Verano</div><div class="season-temp">5° – 14°C</div><div class="season-desc">La mejor época. Días de hasta 18 horas, pingüinos activos, trekking en el Parque Nacional.</div></div>
+        <div class="season-card"><div class="season-name" style="color:#f97316">🍂 Otoño</div><div class="season-temp">-1° – 8°C</div><div class="season-desc">Los lengas se tiñen de rojo y oro. Atmosfera mágica con menos multitudes.</div></div>
+        <div class="season-card"><div class="season-name" style="color:#60a5fa">❄️ Invierno</div><div class="season-temp">-3° – 3°C</div><div class="season-desc">Ski en Cerro Castor y paisajes nevados de cuento. Noches de aurora austral en años de alta actividad solar.</div></div>
+      </div>`,
+    galeria: `<h3>Galería de Ushuaia</h3>
+      <div class="photo-gallery">
+        <a href="https://unsplash.com/photos/hNdDLuLgz-I" target="_blank" class="wide">
+          <img src="https://images.unsplash.com/photo-1615656637621-5aa19f1ef847?w=900&q=80" alt="Faro de Ushuaia en el Canal Beagle" loading="lazy">
+        </a>
+        <a href="https://unsplash.com/photos/NF36gvstzWQ" target="_blank">
+          <img src="https://images.unsplash.com/photo-1652743920822-faaabb728dea?w=600&q=80" alt="Canal Beagle — navegación" loading="lazy">
+        </a>
+        <a href="https://unsplash.com/photos/rwu8Ohvr25U" target="_blank">
+          <img src="https://images.unsplash.com/photo-1652743920719-307f6333be00?w=600&q=80" alt="Glaciar Martial — cumbres nevadas" loading="lazy">
+        </a>
+        <a href="https://unsplash.com/photos/zBVhMwd7g_A" target="_blank">
+          <img src="https://images.unsplash.com/photo-1620145236362-e9cdd819bf6f?w=600&q=80" alt="Pingüinos en Tierra del Fuego" loading="lazy">
+        </a>
+        <a href="https://unsplash.com/photos/U4_2PxJiFrs" target="_blank">
+          <img src="https://images.unsplash.com/photo-1615656543085-130a54570311?w=600&q=80" alt="Puerto de Ushuaia y montañas" loading="lazy">
+        </a>
+        <a href="https://unsplash.com/photos/JhQFe04K46w" target="_blank" class="wide">
+          <img src="https://images.unsplash.com/photo-1585232946945-795e753b3b63?w=900&q=80" alt="Ciudad de Ushuaia vista desde el Canal Beagle" loading="lazy">
+        </a>
+        <a href="https://unsplash.com/photos/XYGTImBBy28" target="_blank">
+          <img src="https://images.unsplash.com/photo-1652743920679-e48cddffadff?w=600&q=80" alt="Cordillera reflejada en el Canal Beagle" loading="lazy">
+        </a>
+        <a href="https://unsplash.com/photos/wyQuhtu_VHo" target="_blank">
+          <img src="https://images.unsplash.com/photo-1651489000754-1bc96a562520?w=600&q=80" alt="Bahía de Ushuaia al atardecer" loading="lazy">
+        </a>
+      </div>
+      <p class="gallery-credit">📷 Fotos: Unsplash — Licencia libre de derechos · Hacé clic en cada imagen para ver el autor</p>`
+  },
+  {
+    id: 'salta',
+    name: 'Salta la Linda',
+    province: 'Salta — NOA',
+    tagline: 'Arquitectura colonial, Quebrada de Humahuaca y los Valles Calchaquíes.',
+    tempBadge: '5°C – 30°C',
+    img: 'https://images.unsplash.com/photo-1589802829985-817e51171b92?w=800&q=80',
+    modalImg: 'https://images.unsplash.com/photo-1589802829985-817e51171b92?w=1400&q=80',
+    historia: `<h3>Historia de Salta</h3>
+      <p>Salta fue fundada el 16 de abril de 1582 por Hernando de Lerma, Gobernador del Tucumán, sobre territorios del pueblo diaguita. Su nombre original era "Todos los Santos de la Nueva Rioja". La ciudad se convirtió en un importante nodo comercial del Virreinato del Río de la Plata gracias a su posición en el Camino Real que unía el Río de la Plata con el Alto Perú (Bolivia actual).</p>
+      <p>Durante la guerra de Independencia, Salta fue escenario de las batallas de Suipacha (1810) y Salta (1813), esta última una brillante victoria del General Manuel Belgrano. Su apodo "Salta la Linda" se debe a la belleza de sus casas coloniales, iglesias barrocas y la serenidad de sus plazas.</p>
+      <p>En 1999, la Quebrada de Humahuaca fue declarada Patrimonio Mundial de la UNESCO, reconociendo el valor cultural y arqueológico de la región prehispánica del noroeste argentino.</p>`,
+    clima: `<h3>Clima en Salta</h3>
+      <p>Salta tiene un clima <strong>subtropical serrano</strong> con estaciones bien definidas. El "invierno seco" (mayo-octubre) es la época ideal para visitar, con días soleados, cielos azules y noches frescas. El verano trae las lluvias del monzón sudamericano. En la Puna (alturas superiores a 3.500 m), el frío es intenso todo el año.</p>
+      <table class="climate-table">
+        <tr><th>Estación</th><th>Meses</th><th>Temp. Media</th><th>Condición</th></tr>
+        <tr><td>🌸 Primavera</td><td>Sep–Nov</td><td>14°C – 28°C</td><td>Excelente, cielos despejados</td></tr>
+        <tr><td>☀️ Verano</td><td>Dic–Feb</td><td>20°C – 30°C</td><td>Lluvias fuertes (monzón)</td></tr>
+        <tr><td>🍂 Otoño</td><td>Mar–May</td><td>10°C – 24°C</td><td>Temperaturas agradables</td></tr>
+        <tr><td>❄️ Invierno</td><td>Jun–Ago</td><td>5°C – 20°C</td><td>Seco y soleado, ideal para viajar</td></tr>
+      </table>`,
+    lugares: `<h3>Lugares imperdibles</h3>
+      <ul class="attr-list">
+        <li><div class="attr-icon">🎨</div><div class="attr-info"><strong>Quebrada de Humahuaca</strong><span>Patrimonio UNESCO. Un cañón de 155 km con formaciones de colores (Cerro de los Siete Colores) y pueblos precolombinos como Tilcara y Purmamarca.</span></div></li>
+        <li><div class="attr-icon">🚂</div><div class="attr-info"><strong>Tren a las Nubes</strong><span>Uno de los viajes ferroviarios más espectaculares del mundo: asciende hasta 4.220 m de altura cruzando el viaducto La Polvorilla en la Puna salta.</span></div></li>
+        <li><div class="attr-icon">🏛️</div><div class="attr-info"><strong>Centro Histórico de Salta</strong><span>La Plaza 9 de Julio, la Catedral Basílica y el Cabildo conforman uno de los conjuntos coloniales mejor conservados de Argentina.</span></div></li>
+        <li><div class="attr-icon">🍇</div><div class="attr-info"><strong>Valles Calchaquíes y Cafayate</strong><span>Bodegas de gran altitud (1.700 m) que producen el mejor Torrontés del mundo, el vino blanco aromático emblema del norte argentino.</span></div></li>
+        <li><div class="attr-icon">🦙</div><div class="attr-info"><strong>Puna salteña — Salinas Grandes</strong><span>Un espejo de sal de 212 km² a 3.450 m de altura. Las ilusiones ópticas y el cielo azul cobalto crean un escenario irreal de enorme belleza.</span></div></li>
+      </ul>`,
+    temporadas: `<h3>¿Cuándo ir a Salta?</h3>
+      <div class="seasons-grid">
+        <div class="season-card"><div class="season-name" style="color:#74ACDF">🌸 Primavera</div><div class="season-temp">14° – 28°C</div><div class="season-desc">Ideal. El campo florece y los cielos son despejados. Perfecto para la Quebrada.</div></div>
+        <div class="season-card"><div class="season-name" style="color:#f59e0b">☀️ Verano</div><div class="season-temp">20° – 30°C</div><div class="season-desc">Las lluvias pueden cortar caminos de montaña. Precaución en la Puna. La ciudad sigue activa.</div></div>
+        <div class="season-card"><div class="season-name" style="color:#f97316">🍂 Otoño</div><div class="season-temp">10° – 24°C</div><div class="season-desc">Temporada de vendimia en Cafayate (feb-mar). Temperaturas ideales para recorrer valles.</div></div>
+        <div class="season-card"><div class="season-name" style="color:#60a5fa">❄️ Invierno</div><div class="season-temp">5° – 20°C</div><div class="season-desc">La mejor época. Cielos azules perfectos, sin lluvias. Las noches en la Puna son muy frías.</div></div>
+      </div>`,
+    galeria: `<h3>Galería de Salta y el NOA</h3>
+      <div class="photo-gallery">
+        <a href="https://unsplash.com/photos/swI-8n6et_M" target="_blank" class="wide">
+          <img src="https://images.unsplash.com/photo-1612900538226-0e2140aa02f6?w=900&q=80" alt="Ruta entre montañas marrones — Valles Calchaquíes" loading="lazy">
+        </a>
+        <a href="https://unsplash.com/photos/nLSDwfUYSdE" target="_blank">
+          <img src="https://images.unsplash.com/photo-1603415017286-5c4e3492610f?w=600&q=80" alt="Cactus al atardecer en la Puna salteña" loading="lazy">
+        </a>
+        <a href="https://unsplash.com/photos/MsgL9N1iubI" target="_blank">
+          <img src="https://images.unsplash.com/photo-1711841004633-47aedf2c8370?w=600&q=80" alt="Paisaje desértico con montañas — Quebrada" loading="lazy">
+        </a>
+        <a href="https://unsplash.com/photos/sHH7bsjP8qI" target="_blank">
+          <img src="https://images.unsplash.com/photo-1582166571224-a33b0ec837b2?w=600&q=80" alt="Ruta entre montañas marrones bajo cielo azul" loading="lazy">
+        </a>
+        <a href="https://unsplash.com/photos/0Cj2ank6KrM" target="_blank">
+          <img src="https://images.unsplash.com/photo-1660866838294-672fe35589b6?w=600&q=80" alt="Cañón rocoso con río — Quebrada de Cafayate" loading="lazy">
+        </a>
+        <a href="https://unsplash.com/photos/v1sgBA68n9I" target="_blank" class="wide">
+          <img src="https://images.unsplash.com/photo-1711841005113-29588daba72c?w=900&q=80" alt="Vista panorámica del desierto con montañas — Salta" loading="lazy">
+        </a>
+        <a href="https://unsplash.com/photos/BnGRPr5muCk" target="_blank">
+          <img src="https://images.unsplash.com/photo-1583642389164-5dbaab0e66a6?w=600&q=80" alt="Formaciones rocosas rojizas — Valles Calchaquíes" loading="lazy">
+        </a>
+        <a href="https://unsplash.com/photos/LZNmkuUuIQY" target="_blank">
+          <img src="https://images.unsplash.com/photo-1585867313424-06b0fd07d314?w=600&q=80" alt="Campo verde con montañas — Sierra salteña" loading="lazy">
+        </a>
+        <a href="https://unsplash.com/photos/T9Tk4PRH_N0" target="_blank">
+          <img src="https://images.unsplash.com/photo-1654760424207-60efd855cddd?w=600&q=80" alt="Lago en la Puna bajo cielo azul intenso" loading="lazy">
+        </a>
+        <a href="https://unsplash.com/photos/DokzVDYp85I" target="_blank">
+          <img src="https://images.unsplash.com/photo-1653297047292-fb1067aff136?w=600&q=80" alt="Trekking en las laderas verdes del NOA" loading="lazy">
+        </a>
+      </div>
+      <p class="gallery-credit">📷 Fotos: Unsplash — Licencia libre de derechos · Hacé clic en cada imagen para ver el autor</p>`
+  },
+  {
+    id: 'glaciares',
+    name: 'Perito Moreno',
+    province: 'Santa Cruz — Patagonia',
+    tagline: 'El glaciar que avanza. Una de las maravillas naturales más imponentes de la Tierra.',
+    tempBadge: '-2°C – 15°C',
+    img: 'https://images.unsplash.com/photo-1501854140801-50d01698950b?w=800&q=80',
+    modalImg: 'https://images.unsplash.com/photo-1501854140801-50d01698950b?w=1400&q=80',
+    historia: `<h3>Historia del Glaciar Perito Moreno</h3>
+      <p>El glaciar fue "descubierto" para la ciencia occidental por el explorador y naturalista Francisco Pascasio Moreno (el Perito Moreno) en 1879, quien también fue responsable de definir los límites fronterizos entre Argentina y Chile en la Patagonia. El glaciar lleva su nombre en reconocimiento a su labor exploratoria y científica.</p>
+      <p>El Parque Nacional Los Glaciares fue creado en 1937 y declarado Patrimonio Natural de la Humanidad por la UNESCO en 1981. El glaciar forma parte del Campo de Hielo Patagónico Sur, el mayor manto de hielo del hemisferio sur fuera de la Antártida, con una superficie de 16.800 km².</p>
+      <p>A diferencia de la mayoría de los glaciares del mundo —que retroceden por el cambio climático— el Perito Moreno se mantiene en equilibrio dinámico, alternando períodos de avance y retroceso en ciclos de varios años. Este balance lo convierte en una rareza geológica única en el planeta.</p>`,
+    clima: `<h3>Clima en El Calafate</h3>
+      <p>La región tiene un clima <strong>frío patagónico estepario</strong>. El viento es el elemento más característico, especialmente en primavera y verano. Las precipitaciones son escasas en la estepa pero abundantes en el campo de hielo. Las temperaturas son bajas todo el año, incluso en el verano austral.</p>
+      <table class="climate-table">
+        <tr><th>Estación</th><th>Meses</th><th>Temp. Media</th><th>Condición</th></tr>
+        <tr><td>🌸 Primavera</td><td>Sep–Nov</td><td>0°C – 12°C</td><td>Muy ventosa, flora despierta</td></tr>
+        <tr><td>☀️ Verano</td><td>Dic–Feb</td><td>5°C – 15°C</td><td>Días largos, mejor época</td></tr>
+        <tr><td>🍂 Otoño</td><td>Mar–May</td><td>-1°C – 9°C</td><td>Colores dorados de calafate</td></tr>
+        <tr><td>❄️ Invierno</td><td>Jun–Ago</td><td>-2°C – 4°C</td><td>Muy frío, nieve, menos turistas</td></tr>
+      </table>`,
+    lugares: `<h3>Lugares imperdibles</h3>
+      <ul class="attr-list">
+        <li><div class="attr-icon">🧊</div><div class="attr-info"><strong>Glaciar Perito Moreno</strong><span>Las pasarelas permiten acercarse a metros de la pared de hielo de 60 m de altura. Los desprendimientos y truenos del hielo son una experiencia visceral.</span></div></li>
+        <li><div class="attr-icon">🥾</div><div class="attr-info"><strong>Minitrekking sobre el glaciar</strong><span>Caminata con crampones sobre el hielo azul del Perito Moreno. Guías especializados llevan grupos de novatos y expertos.</span></div></li>
+        <li><div class="attr-icon">🏔️</div><div class="attr-info"><strong>El Chaltén y el Fitz Roy</strong><span>El "pueblo de los trekkers". Las siluetas del Fitz Roy y el Cerro Torre son el logo de The North Face y el destino favorito de los amantes del senderismo extremo.</span></div></li>
+        <li><div class="attr-icon">🚤</div><div class="attr-info"><strong>Safari Náutico por glaciares</strong><span>Navegación por el Lago Argentino hasta los glaciares Upsala y Spegazzini, con paredes de hielo de 130 metros de altura.</span></div></li>
+        <li><div class="attr-icon">🦅</div><div class="attr-info"><strong>Cueva de las Manos</strong><span>Patrimonio UNESCO a 320 km de El Calafate. Pinturas rupestres de 9.000 años de antigüedad: manos en negativo que dejaron los primeros habitantes de la Patagonia.</span></div></li>
+      </ul>`,
+    temporadas: `<h3>¿Cuándo ir al Glaciar Perito Moreno?</h3>
+      <div class="seasons-grid">
+        <div class="season-card"><div class="season-name" style="color:#74ACDF">🌸 Primavera</div><div class="season-temp">0° – 12°C</div><div class="season-desc">El parque despierta. Vientos fuertes. Comienzan los desprendimientos de hielo.</div></div>
+        <div class="season-card"><div class="season-name" style="color:#f59e0b">☀️ Verano</div><div class="season-temp">5° – 15°C</div><div class="season-desc">La mejor época. Días de hasta 17 horas de luz. Máxima actividad del glaciar.</div></div>
+        <div class="season-card"><div class="season-name" style="color:#f97316">🍂 Otoño</div><div class="season-temp">-1° – 9°C</div><div class="season-desc">Menos turistas y paisajes otoñales hermosos. Hay que abrigarse bien.</div></div>
+        <div class="season-card"><div class="season-name" style="color:#60a5fa">❄️ Invierno</div><div class="season-temp">-2° – 4°C</div><div class="season-desc">El glaciar sigue abierto. Experiencia solitaria e íntima. No apto para el Fitz Roy.</div></div>
+      </div>`,
+    galeria: `<h3>Galería del Glaciar Perito Moreno</h3>
+      <div class="photo-gallery">
+        <a href="https://unsplash.com/photos/EKOKHzU5U-U" target="_blank" class="wide">
+          <img src="https://images.unsplash.com/photo-1638500551033-a0f60c8e768e?w=900&q=80" alt="Gran glaciar con montaña al fondo — Perito Moreno" loading="lazy">
+        </a>
+        <a href="https://unsplash.com/photos/fB8AA00lEFk" target="_blank">
+          <img src="https://images.unsplash.com/photo-1577373482643-5c7ccf8f0ac9?w=600&q=80" alt="Glaciar Perito Moreno — Argentina" loading="lazy">
+        </a>
+        <a href="https://unsplash.com/photos/1501854140801-50d01698950b" target="_blank">
+          <img src="https://images.unsplash.com/photo-1501854140801-50d01698950b?w=600&q=80" alt="Pared de hielo azul — Perito Moreno" loading="lazy">
+        </a>
+        <a href="https://unsplash.com/photos/552751753-0fc84ae5b6c8" target="_blank">
+          <img src="https://images.unsplash.com/photo-1552751753-0fc84ae5b6c8?w=600&q=80" alt="Glaciar en el Parque Nacional Los Glaciares — Patagonia" loading="lazy">
+        </a>
+        <a href="https://unsplash.com/photos/rV8LKM2qBdo" target="_blank">
+          <img src="https://images.unsplash.com/photo-1544650560-00f7f5e1ca50?w=600&q=80" alt="Icebergs flotando en el Lago Argentino" loading="lazy">
+        </a>
+        <a href="https://unsplash.com/photos/TuJHv29YBNU" target="_blank" class="wide">
+          <img src="https://images.unsplash.com/photo-1531761535209-180857e963b9?w=900&q=80" alt="Desprendimiento de hielo en el Perito Moreno" loading="lazy">
+        </a>
+      </div>
+      <p class="gallery-credit">📷 Fotos: Unsplash — Licencia libre de derechos · Hacé clic en cada imagen para ver el autor</p>`
+  },
+  {
+    id: 'cordoba',
+    name: 'Córdoba',
+    province: 'Córdoba — Centro',
+    tagline: 'La docta. Universidad, sierras, cultura y la segunda ciudad de Argentina.',
+    tempBadge: '3°C – 33°C',
+    img: 'https://images.unsplash.com/photo-1601597111158-2fceff292cdc?w=800&q=80',
+    modalImg: 'https://images.unsplash.com/photo-1601597111158-2fceff292cdc?w=1400&q=80',
+    historia: `<h3>Historia de Córdoba</h3>
+      <p>Córdoba fue fundada el 6 de julio de 1573 por Jerónimo Luis de Cabrera, quien eligió el sitio por su posición estratégica y la abundancia de agua. Es la segunda ciudad más poblada de Argentina, con más de 1,5 millones de habitantes. Su apodo "La Docta" hace referencia a la primera universidad del país y una de las primeras de América: la Universidad Nacional de Córdoba, fundada en 1613 por los jesuitas.</p>
+      <p>La Manzana Jesuítica de Córdoba fue declarada Patrimonio de la Humanidad por la UNESCO en 2000. Los jesuitas construyeron aquí un sistema de misiones (estancias) únicamente para financiar la universidad, y su influencia cultural fue determinante en la Argentina colonial.</p>
+      <p>En 1918, Córdoba fue el epicentro de la Reforma Universitaria, un movimiento estudiantil que transformó la educación superior en toda América Latina. Las Sierras de Córdoba son el principal destino de turismo de fin de semana para millones de argentinos.</p>`,
+    clima: `<h3>Clima en Córdoba</h3>
+      <p>Córdoba tiene un clima <strong>templado continental subhúmedo</strong>. Los veranos son cálidos con tormentas eléctricas frecuentes. Los inviernos son fríos, con heladas pero raramente nieve en la ciudad. Las sierras tienen un clima más fresco y húmedo que la planicie. La primavera y el otoño son estaciones cortas pero agradables.</p>
+      <table class="climate-table">
+        <tr><th>Estación</th><th>Meses</th><th>Temp. Media</th><th>Condición</th></tr>
+        <tr><td>🌸 Primavera</td><td>Sep–Nov</td><td>14°C – 26°C</td><td>Floración, ideal para sierras</td></tr>
+        <tr><td>☀️ Verano</td><td>Dic–Feb</td><td>20°C – 33°C</td><td>Caluroso, tormentas vespertinas</td></tr>
+        <tr><td>🍂 Otoño</td><td>Mar–May</td><td>8°C – 22°C</td><td>Muy agradable, colores serrano</td></tr>
+        <tr><td>❄️ Invierno</td><td>Jun–Ago</td><td>3°C – 16°C</td><td>Frío seco, cielos despejados</td></tr>
+      </table>`,
+    lugares: `<h3>Lugares imperdibles</h3>
+      <ul class="attr-list">
+        <li><div class="attr-icon">⛪</div><div class="attr-info"><strong>Manzana Jesuítica</strong><span>Patrimonio UNESCO. El complejo más importante de la arquitectura colonial argentina, con la iglesia de la Compañía de Jesús (1645) y la Universidad más antigua del país.</span></div></li>
+        <li><div class="attr-icon">🏔️</div><div class="attr-info"><strong>Villa General Belgrano</strong><span>Pueblo de arquitectura alemana y suiza en las sierras altas. Famoso por su Oktoberfest (la segunda más grande del mundo) y sus chocolates artesanales.</span></div></li>
+        <li><div class="attr-icon">🌊</div><div class="attr-info"><strong>Embalse y Traslasierra</strong><span>El lago de la Embalse ofrece deportes náuticos. El Valle de Traslasierra tiene microclima seco y cálido, ideal para quienes buscan sol y montaña.</span></div></li>
+        <li><div class="attr-icon">🎵</div><div class="attr-info"><strong>Cosquín — Capital del Folklore</strong><span>Cada enero, el Festival Nacional de Folklore de Cosquín reúne a los mejores artistas del país en el anfiteatro Manuel "Látigo" Brandán.</span></div></li>
+        <li><div class="attr-icon">🍺</div><div class="attr-info"><strong>La Cañada y Güemes</strong><span>El boulevard La Cañada y el barrio Güemes concentran la mayor densidad de bares, restoranes de cocina de autor y galerías de arte de Córdoba capital.</span></div></li>
+      </ul>`,
+    temporadas: `<h3>¿Cuándo ir a Córdoba?</h3>
+      <div class="seasons-grid">
+        <div class="season-card"><div class="season-name" style="color:#74ACDF">🌸 Primavera</div><div class="season-temp">14° – 26°C</div><div class="season-desc">Las sierras florecen. Clima ideal para trekking y ciclismo en los cerros.</div></div>
+        <div class="season-card"><div class="season-name" style="color:#f59e0b">☀️ Verano</div><div class="season-temp">20° – 33°C</div><div class="season-desc">Alta temporada en las sierras. Cosquín en enero. Caluroso en la ciudad.</div></div>
+        <div class="season-card"><div class="season-name" style="color:#f97316">🍂 Otoño</div><div class="season-temp">8° – 22°C</div><div class="season-desc">La mejor época para visitar la ciudad. Clima ideal y menor cantidad de turistas.</div></div>
+        <div class="season-card"><div class="season-name" style="color:#60a5fa">❄️ Invierno</div><div class="season-temp">3° – 16°C</div><div class="season-desc">Las noches son frías. La Oktoberfest de Villa Belgrano (oct) ya se organiza. Sierras menos concurridas.</div></div>
+      </div>`,
+    galeria: `<h3>Galería de Córdoba</h3>
+      <div class="photo-gallery">
+        <a href="https://unsplash.com/photos/hsnhSgndwcY" target="_blank" class="wide">
+          <img src="https://images.unsplash.com/photo-1709684586963-1d15bcf3b6da?w=900&q=80" alt="Río atravesando el bosque verde — Sierras de Córdoba" loading="lazy">
+        </a>
+        <a href="https://unsplash.com/photos/WQ0sJyA1s1w" target="_blank">
+          <img src="https://images.unsplash.com/photo-1705783500980-9e65f003f78d?w=600&q=80" alt="Cadena montañosa con casas — La Falda, Córdoba" loading="lazy">
+        </a>
+        <a href="https://unsplash.com/photos/1601597111158-2fceff292cdc" target="_blank">
+          <img src="https://images.unsplash.com/photo-1601597111158-2fceff292cdc?w=600&q=80" alt="Manzana Jesuítica — Córdoba capital" loading="lazy">
+        </a>
+        <a href="https://unsplash.com/photos/7LBFdMFGr-Y" target="_blank">
+          <img src="https://images.unsplash.com/photo-1558036117-15d82a90b9b1?w=600&q=80" alt="Sierras Chicas al atardecer — Córdoba" loading="lazy">
+        </a>
+        <a href="https://unsplash.com/photos/Ow6Qlj-xwOQ" target="_blank">
+          <img src="https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?w=600&q=80" alt="Embalse entre las sierras — Córdoba" loading="lazy">
+        </a>
+        <a href="https://unsplash.com/photos/pGS8UbmFvHY" target="_blank" class="wide">
+          <img src="https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?w=900&q=80" alt="Valle serrano con vegetación — Córdoba" loading="lazy">
+        </a>
+      </div>
+      <p class="gallery-credit">📷 Fotos: Unsplash — Licencia libre de derechos · Hacé clic en cada imagen para ver el autor</p>`
+  }
+];
+
+// Render cards
+const grid = document.getElementById('destinosGrid');
+destinations.forEach(d => {
+  const card = document.createElement('div');
+  card.className = 'dest-card';
+  card.innerHTML = `
+    <img src="${d.img}" alt="${d.name}" loading="lazy">
+    <div class="dest-temp-badge">${d.tempBadge}</div>
+    <div class="dest-card-overlay">
+      <div class="dest-province">${d.province}</div>
+      <div class="dest-name">${d.name}</div>
+      <div class="dest-tagline">${d.tagline}</div>
+      <div class="dest-btn" onclick="openModal('${d.id}')">Ver destino →</div>
+    </div>
+  `;
+  card.addEventListener('click', () => openModal(d.id));
+  grid.appendChild(card);
+});
+
+// Modal
+function openModal(id) {
+  const d = destinations.find(x => x.id === id);
+  if (!d) return;
+  document.getElementById('modalImg').src = d.modalImg;
+  document.getElementById('modalImg').alt = d.name;
+  document.getElementById('modalProvince').textContent = d.province;
+  document.getElementById('modalTitle').textContent = d.name;
+  document.getElementById('tab-historia').innerHTML = d.historia;
+  document.getElementById('tab-clima').innerHTML = d.clima;
+  document.getElementById('tab-lugares').innerHTML = d.lugares;
+  document.getElementById('tab-temporadas').innerHTML = d.temporadas;
+  document.getElementById('tab-galeria').innerHTML = d.galeria || '';
+  // Show/hide Fotos tab
+  document.getElementById('tabFotos').style.display = d.galeria ? 'block' : 'none';
+  // Reset tabs
+  document.querySelectorAll('.modal-tab').forEach((t,i) => t.classList.toggle('active', i===0));
+  document.querySelectorAll('.tab-content').forEach((t,i) => t.classList.toggle('active', i===0));
+  document.getElementById('modalBackdrop').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('modalBackdrop').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function switchTab(name) {
+  document.querySelectorAll('.modal-tab').forEach(t =>
+    t.classList.toggle('active', t.getAttribute('onclick') && t.getAttribute('onclick').includes(name)));
+  document.querySelectorAll('.tab-content').forEach(t =>
+    t.classList.toggle('active', t.id === 'tab-' + name));
+}
+
+document.getElementById('modalBackdrop').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+
+// Navbar scroll
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 60);
+});
+</script>
+</body>
+</html>
